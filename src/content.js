@@ -93,3 +93,5 @@ export const links = [
 ];
 
 export const email = 'svashish305@gmail.com';
+
+export const booking = 'https://cal.com/svashish305/intro-call';

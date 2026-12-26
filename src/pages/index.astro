@@ -1,7 +1,7 @@
 ---
 import '@fontsource-variable/mona-sans/wdth.css';
 import font from '@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2?url';
-import { breadth, email, jobs, links, work } from '../content.js';
+import { booking, breadth, email, jobs, links, work } from '../content.js';
 
 const title = 'Shubhashish Verma, backend and distributed systems engineer';
 const description =
@@ -160,7 +160,12 @@ const description =
 
     <footer id="contact">
       <h2>Tell me what keeps breaking.</h2>
-      <a class="email" href={`mailto:${email}`}>{email}</a>
+      <p class="reach">
+        <a href={`mailto:${email}`}>{email}</a>
+        <a href={booking} target="_blank" rel="noopener" aria-label="Book a 20-minute call (opens in a new tab)">
+          Book a 20-minute call
+        </a>
+      </p>
       <ul>
         {
           links.map(({ name, href }) => (
@@ -715,8 +720,10 @@ const description =
     letter-spacing: -0.025em;
   }
 
-  .email {
-    display: inline-block;
+  .reach {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 3rem;
     margin-top: 2rem;
     font-size: clamp(1.25rem, 2.4vw, 2rem);
     font-weight: 600;
