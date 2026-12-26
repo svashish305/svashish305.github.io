@@ -119,7 +119,10 @@ export const experiences = [
     iconBg: "#383E56",
     date: "Jan 2026 - Present",
     points: [
-			"Built multi-agent workflow for content creation assistance for Contently AI to replace form-based legacy AI Writer driving user retention up by 70%",
+			"Rebuilt Contently AI from a form-based prompt tool into an agentic writing assistant (multi-step Claude agent, live inline editing, multi-agent workflows), lifting user retention by 70%",
+			"Took over freelancer-built Radarly and hardened it for production scale: executed a 24M+ row migration and zero-downtime AWS ECS deployments",
+			"Led engineering for Contently’s SOC 2 Type 2 audit: closed all pentest findings, rebuilt 30+ legacy pages to clear CVEs, passed DR testing, and accelerated CI pipelines by 6x",
+			"Made the AI-SaaS AI-Ops platform production-grade end to end; currently powers 2 live products in production"
 		],
   },
   {
@@ -129,9 +132,9 @@ export const experiences = [
     iconBg: "#383E56",
     date: "May 2024 - Jan 2026",
     points: [
-      "Achieved a 20% reduction in monthly AWS costs by conducting a thorough analysis of redundant resources",
-      "Enhanced data integrity and recovery processes by deploying AWS Batch jobs, resulting in a 30% reduction in data discrepancy resolution time after DB failovers",
-      "Increased customer support efficiency by 75% through the development of an AI-powered chatbot leveraging LLMs, streamlining responses to common queries"
+      "Cut Stories Library load times 30x via SQL query optimization (resolving 2+ min 504 timeouts down to 1–2s average, 4s max across 10 years of enterprise data)",
+      "Replaced brittle ProseMirror editor with TipTap v3, eliminating sync defects, paying down core tech debt, and raising feature delivery velocity by 50%",
+      "Owned critical production incidents across editor, auth, and infrastructure with six-figure revenue impact, cutting recurring incidents by 35%"
     ],
   },
   {
