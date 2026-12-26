@@ -55,3 +55,8 @@ test('every layout is finite and the right size', () => {
     assert.ok(points.every(Number.isFinite));
   }
 });
+
+test('towers keep their height when drawn with fewer points', () => {
+  const height = (count) => shapes.towers(count, up).reduce((top, v, i) => (i % 3 === 1 && v > top ? v : top), 0);
+  for (const count of [120000, 60000]) assert.ok(Math.abs(height(count) / height(240000) - 1) < 0.06, String(count));
+});

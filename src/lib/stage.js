@@ -193,7 +193,7 @@ export function createStage(canvas, { calm, onFrame }) {
 
   function measure() {
     tops.fill(0);
-    for (let i = 0; i < total; i++) {
+    for (let i = 0; i < count; i++) {
       const [x, y, z] = [home[i * 3], home[i * 3 + 1], home[i * 3 + 2]];
       const n = (Math.round((Math.atan2(z, x) - Math.PI / 2) / ((Math.PI * 2) / shapes.NODES)) + 5) % 5;
       if (y > tops[n]) tops[n] = y;
@@ -227,6 +227,18 @@ export function createStage(canvas, { calm, onFrame }) {
     dirty = true;
   }
 
+  // The first rows fill the lowest slots, so the towers are restacked to keep their height.
+  function thin() {
+    count /= 2;
+    home = shapes.towers(count, alive);
+    measure();
+    for (const name of ['aFrom', 'position']) {
+      geometry.attributes[name].array.set(home);
+      geometry.attributes[name].needsUpdate = true;
+    }
+    geometry.setDrawRange(0, count);
+  }
+
   // Slow machines get fewer pixels first, then fewer points. Points are in random order, so it thins evenly.
   function adapt(ms) {
     if (ms > 200 || measured > 400) return;
@@ -234,9 +246,8 @@ export function createStage(canvas, { calm, onFrame }) {
     slow = slow * 0.92 + ms * 0.08;
     if (measured < 40 || slow < 27) return;
     if (ratio > 1) ratio = 1;
-    else if (count > 60000) count /= 2;
+    else if (count > 60000) thin();
     else return;
-    geometry.setDrawRange(0, count);
     measured = 0;
     slow = 0;
     resize();
@@ -257,7 +268,7 @@ export function createStage(canvas, { calm, onFrame }) {
       for (let k = i * 3; k < i * 3 + 3; k++) from[k] += (to[k] - from[k]) * t;
     }
     alive[node] = !alive[node];
-    home = shapes.towers(total, alive);
+    home = shapes.towers(count, alive);
     measure();
     to.set(home);
     geometry.attributes.aFrom.needsUpdate = true;
