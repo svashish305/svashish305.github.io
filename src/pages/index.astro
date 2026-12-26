@@ -204,6 +204,8 @@ const description =
     const scenes = [...document.querySelectorAll<HTMLElement>('[data-scene]')];
     const nodes = [...document.querySelectorAll<HTMLButtonElement>('[data-node]')];
     const perPoint = $('[data-per-point]');
+    const heroCopy = $('.hero .copy');
+    const narrow = matchMedia('(max-width: 60rem)');
     const oldClock = $('#old');
     const newClock = $('#new');
     const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
@@ -243,12 +245,17 @@ const description =
     }
 
     function place() {
-      if (scrollY > innerHeight) return;
+      const away = arrive(scenes[1]) > 0.15;
+      nodes[0].parentElement!.classList.toggle('away', away);
+      if (away) return;
       put(perPoint, whole.format(live.rowsPerPoint()));
       const box = canvas.getBoundingClientRect();
       const top = scenes[0].getBoundingClientRect().top;
+      // On narrow screens the text scrolls up over the towers, so a button goes once text reaches it.
+      const text = narrow.matches ? heroCopy.getBoundingClientRect().top : Infinity;
       live.labels().forEach(({ x, y }, i) => {
         nodes[i].style.transform = `translate(-50%, -100%) translate(${x}px, ${y + box.top - top}px)`;
+        nodes[i].classList.toggle('away', y + box.top > text);
       });
     }
 
@@ -548,6 +555,11 @@ const description =
     top: 0;
     white-space: nowrap;
     font-size: 0.9375rem;
+  }
+
+  .nodes.away,
+  .nodes .away {
+    visibility: hidden;
   }
 
   .nodes button[data-down] {
