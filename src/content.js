@@ -72,7 +72,7 @@ export const work = [
   {
     name: 'Nas Company',
     before: '2,000 users.',
-    did: 'Built reactions, comments, payments and video on demand, and cut enrolment latency by 75%.',
+    did: 'Led a backend team of 6 across Nas Academy and nas.io. Built the video on demand system for courses, plus the backend for reactions, comments and payments.',
     after: '500,000 users, two years later.',
   },
 ];
